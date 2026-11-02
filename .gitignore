@@ -24,6 +24,9 @@ htmlcov/
 .tox/
 .nox/
 
+# Local test suite (kept on disk, never published)
+/tests/
+
 # IDE / editor settings
 .vscode/
 .idea/

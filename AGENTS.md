@@ -20,6 +20,8 @@ python tests/live/ws_probe.py                  # websocket bridge: protocol, sim
 
 No linter, formatter, or typechecker is configured — do not invent one.
 
+`tests/` is local-only: it is gitignored and never published to the repository. In a fresh clone these commands have nothing to run.
+
 `ASEPRITE_PATH` overrides Aseprite auto-detection (`src/aseprite_locate.py`: env var → `PATH` → common install locations, see `src/config.py`). Set it to run e2e, the `tests/live/` harnesses, or the server for real.
 
 ## Architecture
@@ -47,8 +49,8 @@ scripts/ops_*.lua    op implementations grouped by category, named _mcp_op_<name
 scripts/inspect.lua  read-only perception export (works on a temp copy; never modifies the document)
 scripts/mcp_run_lua.lua / scripts/undo.lua / scripts/redo.lua  run_lua entry + ws-mode native history
 extension/main.lua   Aseprite extension; connects as WebSocket client, dofiles scripts, captures print()
-tests/v2/            pytest suite (mocked runner; Lua is never executed)
-tests/live/          on-machine harnesses, run by hand against real Aseprite (see its README)
+tests/v2/            pytest suite (local-only, gitignored; mocked runner, Lua is never executed)
+tests/live/          on-machine harnesses (local-only, gitignored), run by hand against real Aseprite
 ```
 
 - **Tool surface**: `apply_operations` (only mutation entry; batches run in one `app.transaction`), `inspect` (read-only preview + metrics), `run_lua` (escape hatch; requires `unsafe=true` + `confirmed=true`). Destructive ops (`clear_canvas`, `delete_layer`, `close_session`) require `confirmed=true`, and so does `paint_grid` whose grid file lives outside the work directory (it `dofile`s Lua, same power as `run_lua`).
